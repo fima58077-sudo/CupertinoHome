@@ -1,9 +1,10 @@
+
 name: Build Cupertino Home
 
 on:
   workflow_dispatch:
   push:
-    branches: [ main, master ]
+    branches: [main, master]
 
 permissions:
   contents: read
@@ -11,6 +12,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,12 +30,19 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: |
+            platform-tools
+            platforms;android-35
+            build-tools;35.0.0
 
       - name: Extract Android project
-        run: unzip -q CupertinoHome.zip -d CupertinoHome
+        run: |
+          unzip -q CupertinoHome.zip -d CupertinoHome
 
       - name: Build debug APK
-        run: gradle --no-daemon -p CupertinoHome assembleDebug
+        run: |
+          gradle --no-daemon -p CupertinoHome assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
